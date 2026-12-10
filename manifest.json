@@ -1,12 +1,12 @@
 {
-  "name": "Marcador Rummikub",
-  "short_name": "Marcador",
+  "name": "Palavra Secreta",
+  "short_name": "Palavra",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f1a2e",
-  "theme_color": "#0f1a2e",
+  "background_color": "#b9874f",
+  "theme_color": "#10183a",
   "lang": "pt-BR",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
