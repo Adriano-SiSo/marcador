@@ -56,6 +56,11 @@ input{font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px sol
 <section id="home" hidden>
   <h1 class="logo" aria-label="Marcador Rummikub"><span style="color:#d7262e">M</span><span style="color:#1d5fd1">A</span><span style="color:#ef8a12">R</span><span style="color:#1c1c1c">C</span><span style="color:#d7262e">A</span><span style="color:#1d5fd1">D</span><span style="color:#ef8a12">O</span><span style="color:#1c1c1c">R</span><i></i><span style="color:#1d5fd1">R</span><span style="color:#ef8a12">U</span><span style="color:#1c1c1c">M</span><span style="color:#d7262e">M</span><span style="color:#1d5fd1">I</span><span style="color:#ef8a12">K</span><span style="color:#1c1c1c">U</span><span style="color:#d7262e">B</span></h1>
   <p class="sub">Tempo de jogada e punição por compras seguidas, com todos na mesma mesa pelo celular</p>
+  <button class="go" id="bInstall" hidden style="background:#1c1c1c;margin-bottom:12px">📲 Instalar no celular</button>
+  <div class="card" id="instHelp" hidden style="border-top-color:var(--orange)">
+    <b style="font-size:18px">Como instalar</b>
+    <p id="instText" style="margin:6px 0 0"></p>
+  </div>
   <div class="stat" id="dbStat">Conectando…</div>
   <div class="card">
     <button class="go" id="bBack" hidden></button>
@@ -501,6 +506,16 @@ function render(){
   drawClock();
 }
 
+let instEvt=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;$('bInstall').hidden=standalone()});
+window.addEventListener('appinstalled',()=>{$('bInstall').hidden=true;$('instHelp').hidden=true;toast('App instalado!')});
+if(!standalone())$('bInstall').hidden=false;
+$('bInstall').onclick=async()=>{
+  if(instEvt){instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;return}
+  $('instText').innerHTML=isIOS?'No <b>Safari</b>, toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima, na barra de baixo) e depois em <b>Adicionar à Tela de Início</b>. Se estiver em outro navegador, abra este link no Safari.':'No <b>Chrome</b>, toque no menu <b>⋮</b> (canto superior direito) e depois em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.';
+  $('instHelp').hidden=false;$('instHelp').scrollIntoView({behavior:'smooth',block:'center'})};
 function invite(){if(!code)return;const url=location.origin+location.pathname+'?mesa='+code;const text='Entre na mesa '+code+' do Marcador Rummikub';
   if(navigator.share){navigator.share({title:'Marcador Rummikub',text,url}).catch(()=>{})}
   else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast('Link copiado!'),()=>toast(url))}else toast(url)}
