@@ -1,11 +1,11 @@
-// Configuração do Firebase do Palavra Secreta
+// Configuração do Firebase do Marcador Rummikub
 const firebaseConfig = {
-  apiKey: "AIzaSyBV6AfgCTlRBdi65IJ5jSGtI2bW30JXWvo",
-  authDomain: "palavra-secreta-c1311.firebaseapp.com",
-  projectId: "palavra-secreta-c1311",
-  storageBucket: "palavra-secreta-c1311.firebasestorage.app",
-  messagingSenderId: "677241443920",
-  appId: "1:677241443920:web:ba3e32f03b298a050ea355"
+  apiKey: "AIzaSyDu-ykQJ0pVI8SznG20LHpYuYz4iA5YXdA",
+  authDomain: "marcador-rummikub.firebaseapp.com",
+  projectId: "marcador-rummikub",
+  storageBucket: "marcador-rummikub.firebasestorage.app",
+  messagingSenderId: "88486069692",
+  appId: "1:88486069692:web:2197b67e7a6097179257b9"
 };
 
 window.FIREBASE_CONFIG = firebaseConfig;
